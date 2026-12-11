@@ -407,7 +407,7 @@ document.getElementById("todayTitle").textContent = `ورد اليوم · ${toda
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
 
