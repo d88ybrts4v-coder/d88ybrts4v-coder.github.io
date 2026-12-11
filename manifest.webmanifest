@@ -1,0 +1,26 @@
+{
+  "name": "مُعاذ - رفيقك في رحلة الإسلام",
+  "short_name": "مُعاذ",
+  "description": "القرآن الكريم والتجويد والأذكار والصلاة والعلوم الإسلامية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f3ed",
+  "theme_color": "#174f4a",
+  "icons": [
+    {
+      "src": "assets/muath-logo.jpeg",
+      "sizes": "800x800",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/muath-logo.jpeg",
+      "sizes": "800x800",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}

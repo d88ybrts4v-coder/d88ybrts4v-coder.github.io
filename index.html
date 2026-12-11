@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f4a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مُعاذ">
+  <title>مُعاذ — رفيقك في رحلة الإسلام</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/jpeg" href="assets/muath-logo.jpeg">
+  <link rel="apple-touch-icon" href="assets/muath-logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="brand" id="brandButton" aria-label="العودة للرئيسية">
+        <img class="brand-mark" src="assets/muath-logo.jpeg" alt="مُعاذ">
+        <span class="brand-copy"><strong>مُعاذ</strong><small>رفيقك في رحلة الإسلام</small></span>
+      </button>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-view="reader">
+          <span class="nav-icon">۞</span><span>المصحف</span>
+        </button>
+        <button class="nav-item" data-view="learn">
+          <span class="nav-icon">✦</span><span>التعلم</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <span class="nav-icon">⌕</span><span>البحث</span>
+        </button>
+        <button class="nav-item" data-view="daily">
+          <span class="nav-icon">☀</span><span>وردك اليومي</span>
+        </button>
+        <button class="nav-item" data-view="prayer">
+          <span class="nav-icon">◷</span><span>الصلاة</span>
+        </button>
+        <button class="nav-item" data-view="adhkar">
+          <span class="nav-icon">ب</span><span>الأذكار</span>
+        </button>
+        <button class="nav-item" data-view="zakat">
+          <span class="nav-icon">◈</span><span>الزكاة</span>
+        </button>
+        <button class="nav-item" data-view="fiqh">
+          <span class="nav-icon">⚖</span><span>العلوم الشرعية</span>
+        </button>
+        <button class="nav-item" data-view="bookmarks">
+          <span class="nav-icon">♧</span><span>المفضلة</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span><span>الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="surah-panel">
+        <div class="panel-title">
+          <span>السور</span>
+          <span class="count" id="surahCount">114</span>
+        </div>
+        <div class="surah-search">
+          <span>⌕</span>
+          <input id="surahSearch" type="search" placeholder="ابحث عن سورة">
+        </div>
+        <div class="surah-list" id="surahList"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuButton" aria-label="القائمة">☰</button>
+        <button class="top-brand" id="topBrandButton" aria-label="الصفحة الرئيسية">
+          <img class="top-brand-mark" src="assets/muath-logo.jpeg" alt="مُعاذ">
+          <span><strong>مُعاذ</strong><small>رفيقك في رحلة الإسلام</small></span>
+        </button>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeButton" aria-label="الوضع الليلي">☾</button>
+          <button class="icon-btn" id="bookmarkTopButton" aria-label="حفظ الصفحة">♧</button>
+        </div>
+      </header>
+
+      <section class="reader-view" id="readerView">
+        <div class="surah-header">
+          <div>
+            <span class="eyebrow">السورة</span>
+            <h1 id="surahTitle">الفاتحة</h1>
+          </div>
+          <div class="surah-meta">
+            <span id="surahMeta">مكية · 7 آيات</span>
+          </div>
+        </div>
+
+        <div class="reader-fullscreen-tools">
+          <button class="icon-btn" id="fullscreenButton" aria-label="تكبير شاشة القراءة">⛶</button>
+        </div>
+
+        <article class="quran-page" id="quranPage">
+          <div class="loading">
+            <span class="spinner"></span>
+            <span>جارٍ تحميل السورة...</span>
+          </div>
+        </article>
+
+        <div class="player">
+          <button class="play-btn" id="playButton" aria-label="تشغيل التلاوة">▶</button>
+          <div class="reciter">
+            <strong id="reciterName">مشاري العفاسي</strong>
+            <span id="playStatus">تلاوة سورة الفاتحة</span>
+          </div>
+          <select id="reciterSelect" aria-label="اختر القارئ">
+            <option value="ar.alafasy">مشاري العفاسي</option>
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            <option value="ar.husary">محمود خليل الحصري</option>
+          </select>
+          <button class="icon-btn" id="repeatButton" aria-label="تكرار">↻</button>
+        </div>
+      </section>
+
+      <section class="generic-view" id="learnView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">أكاديمية مُعاذ</span><h1>رحلتك في تعلّم التجويد</h1><p class="section-subtitle">دروس قصيرة، أمثلة واضحة، وتدرّج يناسب بدايتك.</p></div></div>
+        <div class="learning-progress"><span class="progress-emblem">✦</span><div><strong>ابدأ من الأساسيات</strong><small>اختر درسًا لتعرض الشرح والتطبيق العملي.</small></div><span class="course-level">المستوى الأول</span></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">مـ</span><h3>مسار المبتدئين</h3><p>المخارج والصفات والحروف المرنة مع تمارين قصيرة.</p><button class="card-action" data-lesson="أساسيات التجويد">ابدأ المسار</button></article>
+          <article class="feature-card"><span class="feature-icon">نـ</span><h3>أحكام النون والميم</h3><p>الإظهار والإدغام والإقلاب والإخفاء بلون واضح.</p><button class="card-action" data-lesson="نون وميم">ابدأ الدرس</button></article>
+          <article class="feature-card"><span class="feature-icon">لـ</span><h3>أحكام المد</h3><p>تمييز المد الطبيعي والبدل والمتصل والمنفصل.</p><button class="card-action" data-lesson="مد">ابدأ الدرس</button></article>
+          <article class="feature-card"><span class="feature-icon">غـ</span><h3>الغنة والقلقلة</h3><p>تدريب عملي مع أمثلة من آيات السورة.</p><button class="card-action" data-lesson="غنة">ابدأ الدرس</button></article>
+        </div>
+        <article class="detail-panel" id="lessonDetail" hidden></article>
+      </section>
+
+      <section class="generic-view" id="dailyView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">خطوات صغيرة تدوم</span><h1 id="todayTitle">ورد اليوم</h1><p class="section-subtitle">تابع إنجازك اليومي، ويُحفظ تقدمك على هذا الجهاز.</p></div><span class="streak-chip" id="dailyProgress">٠ من ٣ مكتمل</span></div>
+        <div class="daily-grid">
+          <article class="daily-card">
+            <span class="daily-label">القرآن الكريم</span><strong id="dailySurah">ورد من القرآن</strong>
+            <p>اقرأ ما تيسر لك اليوم، وابدأ بخطوة ثابتة.</p>
+            <button class="card-action" data-view-switch="reader">افتح المصحف</button>
+            <button class="task-check" data-task="quran">تم الورد</button>
+          </article>
+          <article class="daily-card">
+            <span class="daily-label">الأذكار</span><strong>ذكر الله</strong><p>اختر أذكار الصباح أو المساء وداوم عليها.</p>
+            <button class="card-action" data-view-switch="adhkar">افتح الأذكار</button>
+            <button class="task-check" data-task="adhkar">تمت الأذكار</button>
+          </article>
+          <article class="daily-card"><span class="daily-label">التسبيح</span><strong id="dailyTasbeeh">0 تسبيحة</strong><p>سبّح بالقدر الذي تقدر عليه.</p><button class="card-action" data-view-switch="adhkar">افتح السبحة</button><button class="task-check" data-task="tasbeeh">تم التسبيح</button></article>
+        </div>
+        <div class="daily-encouragement"><span>❝</span><p>أحب الأعمال إلى الله أدومها وإن قل.</p><small>صحيح البخاري، 6464 · صحيح مسلم، 783</small></div>
+      </section>
+
+      <section class="generic-view" id="prayerView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">الصلاة والقبلة</span><h1>مواقيت الصلاة</h1><p class="section-subtitle">حدد موقعك لعرض المواقيت واتجاه القبلة بدقة أكبر.</p></div></div>
+        <div class="prayer-layout">
+          <article class="prayer-card">
+            <div class="prayer-card-heading"><div><span class="eyebrow">مواقيت اليوم</span><h2 id="prayerDate">—</h2></div><span class="location-badge" id="prayerLocationName">لم يتم تحديد الموقع</span></div>
+            <div id="prayerTimes" class="prayer-times"><div class="prayer-placeholder"><span>◷</span><strong>اعرض مواقيت الصلاة</strong><small>استخدم موقعك أو اختر مدينة يدويًا.</small></div></div>
+            <div class="prayer-actions"><button class="card-action" id="locatePrayer">استخدم موقعي</button><label class="city-picker">أو اختر مدينة<select id="citySelect"><option value="">اختر مدينة</option><option value="Cairo,Egypt">القاهرة</option><option value="Alexandria,Egypt">الإسكندرية</option><option value="Riyadh,Saudi Arabia">الرياض</option><option value="Makkah,Saudi Arabia">مكة المكرمة</option><option value="Amman,Jordan">عمّان</option><option value="Istanbul,Turkey">إسطنبول</option></select></label></div>
+            <p id="locationStatus" class="location-status">تختلف المواقيت باختلاف الموقع وطريقة الحساب.</p>
+          </article>
+          <article class="qibla-card"><span class="eyebrow">اتجاه القبلة</span><div class="qibla-compass"><div id="qiblaArrow">▲</div></div><strong id="qiblaDirection">حدد موقعك أولًا</strong><small>اتجاه تقريبي من موقعك إلى الكعبة المشرفة</small></article>
+        </div>
+        <p class="source-note">المواقيت المعروضة إرشادية وتحسب عبر خدمة مواقيت الصلاة، مع طريقة الهيئة المصرية العامة للمساحة عند اختيار المدن. يُرجى اعتماد تقويم الجهة الإسلامية المحلية عند اختلاف التوقيت.</p>
+      </section>
+
+      <section class="generic-view" id="adhkarView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">ذكرٌ وسكينة</span><h1>الأذكار والسبحة</h1><p class="section-subtitle">أذكار مع مصادرها، وعداد بسيط يحفظ تقدمك.</p></div></div>
+        <div class="adhkar-layout">
+          <article class="dhikr-card">
+            <div class="dhikr-card-head"><span class="dhikr-type" id="dhikrType">ذكر مأثور</span><div class="dhikr-switch"><button class="active" data-dhikr="istighfar">دعاء</button><button data-dhikr="tasbeeh">تسبيح</button></div></div>
+            <p id="dhikrText"></p><div class="dhikr-card-foot"><small id="dhikrSource"></small><button class="counter-btn" id="dhikrCounter" aria-label="تسجيل قراءة الذكر">ابدأ</button></div>
+          </article>
+          <article class="tasbeeh-card"><span class="eyebrow">السبحة الإلكترونية</span><strong id="tasbeehCount">0</strong><p id="tasbeehPhrase">سبحان الله</p><div class="tasbeeh-actions"><button id="tasbeehButton" aria-label="عد التسبيحة">سبّح</button><button class="reset-button" id="tasbeehReset">إعادة</button></div><small>يحفظ العدد على جهازك</small></article>
+        </div>
+      </section>
+
+      <section class="generic-view" id="zakatView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">حاسبة زكاة مالية إرشادية</span><h1>حاسبة الزكاة</h1></div></div>
+        <div class="settings-card">
+          <p class="section-subtitle">أدخل القيم بعملة واحدة. هذه حسبة تقديرية للزكاة على النقد والأموال فقط.</p>
+          <label>النقد والمدخرات <input id="zakatMoney" type="number" min="0" value="0" inputmode="decimal"></label>
+          <label>قيمة الذهب أو الفضة الزكوية <input id="zakatGold" type="number" min="0" value="0" inputmode="decimal"></label>
+          <label>الديون الحالّة المستحقة عليك <input id="zakatDebt" type="number" min="0" value="0" inputmode="decimal"></label>
+          <label>قيمة النصاب بعملتك <input id="zakatNisab" type="number" min="0" value="0" inputmode="decimal"></label>
+          <label class="haul-check"><input id="zakatHaul" type="checkbox"> بلغ المال النصاب ومضى عليه حول قمري كامل</label>
+          <button class="card-action" id="calculateZakat">احسب الزكاة</button>
+          <h2 id="zakatResult" aria-live="polite">أدخل بياناتك لعرض تقدير مبدئي</h2>
+          <p class="source-note">تختلف أحكام الزكاة بحسب نوع المال والملكية والديون والمذهب الفقهي. لا تشمل هذه الحاسبة عروض التجارة أو الزروع أو تفاصيل الذهب للاستعمال، ولا تغني عن سؤال أهل العلم.</p>
+        </div>
+      </section>
+
+      <section class="generic-view" id="fiqhView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">علوم موثقة بالمراجع</span><h1>العقيدة والسيرة والحديث والفتوى</h1></div></div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>الفتوى الموثقة</h3><p>كل مسألة تحتاج مرجعًا مؤكدًا وتاريخًا ودرجة ثقة.</p><button class="card-action" data-topic="فتوى">كيف نتحقق من الفتوى؟</button></article>
+          <article class="feature-card"><h3>السيرة النبوية</h3><p>فصول مرتبة وفق المراحل والأحداث والمراجع الأصلية.</p><button class="card-action" data-topic="السيرة">عرض المحاور</button></article>
+          <article class="feature-card"><h3>الحديث والتحقيق</h3><p>عرض المتن مع الراوي والدرجة والمصدر بحسب المخطوطات والمناهج المعتمدة.</p><button class="card-action" data-topic="الحديث">كيف يُدرس الحديث؟</button></article>
+          <article class="feature-card"><h3>العقيدة المنظمة</h3><p>مسار مبسط: الإيمان بالله، الملائكة، الكتب، الرسل، واليوم الآخر والقدر.</p><button class="card-action" data-topic="العقيدة">عرض المحاور</button></article>
+        </div>
+        <article class="detail-panel" id="knowledgeDetail" hidden></article>
+        <div class="source-note">تنبيه شرعي: لا تُعد هذه النسخة إصدارًا رسميًا للأزهر الشريف ولا بديلاً عن مراجعة عالم أو دار إفتاء. تُرفع الأحكام الفقهية فقط بعد مراجعة بشرية وذكر مرجع موثق.</div>
+      </section>
+
+      <section class="generic-view" id="searchView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">كل آية قريبة</span><h1>البحث في القرآن الكريم</h1><p class="section-subtitle">ابحث بكلمة أو جزء من آية باللغة العربية.</p></div></div>
+        <div class="large-search"><span>⌕</span><input id="quranSearch" placeholder="اكتب كلمة أو آية..."></div>
+        <div id="searchEmpty" class="empty-state"><span class="empty-symbol">⌕</span><strong>ابدأ البحث في آيات القرآن</strong><p>اكتب كلمة من الآية، وستظهر النتائج مع اسم السورة ورقم الآية.</p></div>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+
+      <section class="generic-view" id="bookmarksView" hidden>
+        <div class="section-heading"><div><span class="eyebrow">لترجع إليها لاحقًا</span><h1>المحفوظات</h1><p class="section-subtitle">الآيات والسور التي تحفظها تبقى على هذا الجهاز.</p></div></div>
+        <div id="bookmarksList" class="bookmarks-list"></div>
+      </section>
+
+      <section class="generic-view" id="settingsView" hidden>
+        <h1>الإعدادات</h1>
+        <div class="settings-card">
+          <div class="settings-row"><span><strong>التجويد الملون</strong><small>عرض أحكام التجويد في المصحف</small></span><b class="status-pill">مفعّل دائمًا</b></div>
+          <button class="settings-action" id="installButton" hidden>تثبيت تطبيق مُعاذ</button>
+          <div class="settings-row"><span><strong>المظهر</strong><small>تغيير ألوان التطبيق</small></span><button class="card-action" id="settingsThemeButton">تبديل الوضع الليلي</button></div>
+          <div class="settings-row"><span><strong>خصوصيتك</strong><small>المفضلة والسبحة تُحفظ محليًا على جهازك.</small></span><span class="privacy-mark">محلي</span></div>
+          <p class="source-note">القرآن والتفسير والتلاوات والبيانات الدينية تُحمّل من مصادرها عبر الإنترنت. هذه النسخة تجريبية وليست تطبيقًا رسميًا للأزهر الشريف.</p>
+        </div>
+        <div class="legend">
+          <h3>دليل ألوان أحكام التجويد</h3>
+          <span><i class="dot ghunnah"></i>غنة</span>
+          <span><i class="dot madd"></i>مد</span>
+          <span><i class="dot idgham"></i>إدغام</span>
+          <span><i class="dot qalqalah"></i>قلقلة</span>
+          <span><i class="dot ikhfa"></i>إخفاء</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <audio id="audioPlayer"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
