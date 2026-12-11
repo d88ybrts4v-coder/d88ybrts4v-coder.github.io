@@ -1,12 +1,7 @@
 const CACHE_NAME = "muath-v1";
-const CORE_ASSETS = [
-  "/",
-  "/index.html",
-  "/styles.css",
-  "/app.js",
-  "/manifest.webmanifest",
-  "/assets/muath-logo.jpeg"
-];
+const APP_SCOPE = self.registration.scope;
+const CORE_ASSETS = ["", "index.html", "styles.css", "app.js", "manifest.webmanifest", "assets/muath-logo.jpeg"].map(asset => new URL(asset, APP_SCOPE).href);
+const OFFLINE_DOCUMENT = new URL("index.html", APP_SCOPE).href;
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)));
@@ -25,6 +20,6 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request).then(match => match || caches.match("/index.html")))
+    fetch(event.request).catch(() => caches.match(event.request).then(match => match || caches.match(OFFLINE_DOCUMENT)))
   );
 });
