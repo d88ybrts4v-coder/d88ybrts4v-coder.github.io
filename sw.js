@@ -1,4 +1,4 @@
-const CACHE_NAME = "muath-v3";
+const CACHE_NAME = "muath-v4";
 const CORE_ASSETS = [
   "/",
   "/index.html",
