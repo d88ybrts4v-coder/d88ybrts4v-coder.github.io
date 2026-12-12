@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['profile', 'appData', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['profile', 'appData', 'updatedAt'])
+        && request.resource.data.profile is map
+        && request.resource.data.profile.keys().hasOnly(['name', 'ageRange'])
+        && request.resource.data.profile.keys().hasAll(['name', 'ageRange'])
+        && request.resource.data.profile.name is string
+        && request.resource.data.profile.name.size() > 0
+        && request.resource.data.profile.name.size() <= 60
+        && request.resource.data.profile.ageRange in ['', '13-17', '18-24', '25-34', '35-49', '50-plus']
+        && request.resource.data.appData is map
+        && request.resource.data.updatedAt is timestamp;
+    }
+  }
+}

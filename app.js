@@ -2,7 +2,13 @@ const surahs = [
   ["الفاتحة",7,"مكية"],["البقرة",286,"مدنية"],["آل عمران",200,"مدنية"],["النساء",176,"مدنية"],["المائدة",120,"مدنية"],["الأنعام",165,"مكية"],["الأعراف",206,"مكية"],["الأنفال",75,"مدنية"],["التوبة",129,"مدنية"],["يونس",109,"مكية"],["هود",123,"مكية"],["يوسف",111,"مكية"],["الرعد",43,"مدنية"],["إبراهيم",52,"مكية"],["الحجر",99,"مكية"],["النحل",128,"مكية"],["الإسراء",111,"مكية"],["الكهف",110,"مكية"],["مريم",98,"مكية"],["طه",135,"مكية"],["الأنبياء",112,"مكية"],["الحج",78,"مدنية"],["المؤمنون",118,"مكية"],["النور",64,"مدنية"],["الفرقان",77,"مكية"],["الشعراء",227,"مكية"],["النمل",93,"مكية"],["القصص",88,"مكية"],["العنكبوت",69,"مكية"],["الروم",60,"مكية"],["لقمان",34,"مكية"],["السجدة",30,"مكية"],["الأحزاب",73,"مدنية"],["سبأ",54,"مكية"],["فاطر",45,"مكية"],["يس",83,"مكية"],["الصافات",182,"مكية"],["ص",88,"مكية"],["الزمر",75,"مكية"],["غافر",85,"مكية"],["فصلت",54,"مكية"],["الشورى",53,"مكية"],["الزخرف",89,"مكية"],["الدخان",59,"مكية"],["الجاثية",37,"مكية"],["الأحقاف",35,"مكية"],["محمد",38,"مدنية"],["الفتح",29,"مدنية"],["الحجرات",18,"مدنية"],["ق",45,"مكية"],["الذاريات",60,"مكية"],["الطور",49,"مكية"],["النجم",62,"مكية"],["القمر",55,"مكية"],["الرحمن",78,"مدنية"],["الواقعة",96,"مكية"],["الحديد",29,"مدنية"],["المجادلة",22,"مدنية"],["الحشر",24,"مدنية"],["الممتحنة",13,"مدنية"],["الصف",14,"مدنية"],["الجمعة",11,"مدنية"],["المنافقون",11,"مدنية"],["التغابن",18,"مدنية"],["الطلاق",12,"مدنية"],["التحريم",12,"مدنية"],["الملك",30,"مكية"],["القلم",52,"مكية"],["الحاقة",52,"مكية"],["المعارج",44,"مكية"],["نوح",28,"مكية"],["الجن",28,"مكية"],["المزمل",20,"مكية"],["المدثر",56,"مكية"],["القيامة",40,"مكية"],["الإنسان",31,"مدنية"],["المرسلات",50,"مكية"],["النبأ",40,"مكية"],["النازعات",46,"مكية"],["عبس",42,"مكية"],["التكوير",29,"مكية"],["الانفطار",19,"مكية"],["المطففين",36,"مكية"],["الانشقاق",25,"مكية"],["البروج",22,"مكية"],["الطارق",17,"مكية"],["الأعلى",19,"مكية"],["الغاشية",26,"مكية"],["الفجر",30,"مكية"],["البلد",20,"مكية"],["الشمس",15,"مكية"],["الليل",21,"مكية"],["الضحى",11,"مكية"],["الشرح",8,"مكية"],["التين",8,"مكية"],["العلق",19,"مكية"],["القدر",5,"مكية"],["البينة",8,"مدنية"],["الزلزلة",8,"مدنية"],["العاديات",11,"مكية"],["القارعة",11,"مكية"],["التكاثر",8,"مكية"],["العصر",3,"مكية"],["الهمزة",9,"مكية"],["الفيل",5,"مكية"],["قريش",4,"مكية"],["الماعون",7,"مكية"],["الكوثر",3,"مكية"],["الكافرون",6,"مكية"],["النصر",3,"مدنية"],["المسد",5,"مكية"],["الإخلاص",4,"مكية"],["الفلق",5,"مكية"],["الناس",6,"مكية"]
 ];
 
-let currentSurah = 1;
+function saveAppState(key, value) {
+  localStorage.setItem(key, value);
+  window.dispatchEvent(new CustomEvent("muath:state-change", { detail: { key } }));
+}
+
+const savedSurah = Number(localStorage.getItem("quran-last-surah"));
+let currentSurah = Number.isInteger(savedSurah) && savedSurah >= 1 && savedSurah <= 114 ? savedSurah : 1;
 let showTajweed = true;
 let fontSize = 34;
 let currentData = null;
@@ -40,6 +46,8 @@ function applyBasicTajweed(text) {
 
 async function loadSurah(n) {
   currentSurah = n;
+  saveAppState("quran-last-surah", String(n));
+  const requestedSurah = n;
   const s = surahs[n - 1];
   document.getElementById("surahTitle").textContent = s[0];
   document.getElementById("surahMeta").textContent = `${s[2]} · ${s[1]} آيات`;
@@ -52,9 +60,11 @@ async function loadSurah(n) {
     if (!quranRes.ok) throw new Error("Quran service request failed");
     const quranJson = await quranRes.json();
     if (!quranJson.data?.ayahs) throw new Error("Surah data was not returned");
+    if (currentSurah !== requestedSurah) return;
     currentData = quranJson.data;
     renderPage();
   } catch (error) {
+    if (currentSurah !== requestedSurah) return;
     currentData = null;
     quranPage.innerHTML = '<div class="loading"><strong>تعذر تحميل السورة</strong><span>تحقق من اتصال الإنترنت وحاول مرة أخرى.</span><button class="card-action" data-retry-surah>إعادة المحاولة</button></div>';
   }
@@ -86,7 +96,7 @@ document.getElementById("surahSearch").addEventListener("input", e => renderSura
 document.getElementById("menuButton").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
 document.getElementById("themeButton").addEventListener("click", () => {
   document.body.classList.toggle("dark");
-  localStorage.setItem("quran-theme", document.body.classList.contains("dark") ? "dark" : "light");
+  saveAppState("quran-theme", document.body.classList.contains("dark") ? "dark" : "light");
 });
 
 document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => {
@@ -168,7 +178,7 @@ document.getElementById("bookmarkTopButton").addEventListener("click", () => {
   const bookmarks = JSON.parse(localStorage.getItem("quran-bookmarks") || "[]");
   if (!bookmarks.find(b => b.key === key)) {
     bookmarks.unshift({ key, surah: currentSurah, surahName: surahs[currentSurah - 1][0], text: first.text });
-    localStorage.setItem("quran-bookmarks", JSON.stringify(bookmarks));
+    saveAppState("quran-bookmarks", JSON.stringify(bookmarks));
   }
   showToast("تم حفظ السورة في المفضلة");
 });
@@ -187,7 +197,7 @@ document.getElementById("bookmarksList").addEventListener("click", e => {
   if (!button) return;
   const bookmarks = JSON.parse(localStorage.getItem("quran-bookmarks") || "[]");
   bookmarks.splice(Number(button.dataset.remove), 1);
-  localStorage.setItem("quran-bookmarks", JSON.stringify(bookmarks));
+  saveAppState("quran-bookmarks", JSON.stringify(bookmarks));
   renderBookmarks();
 });
 
@@ -282,13 +292,13 @@ document.getElementById("tasbeehButton").addEventListener("click", () => {
   tasbeehCount++;
   tasbeehCountEl.textContent = tasbeehCount;
   document.getElementById("dailyTasbeeh").textContent = `${tasbeehCount} تسبيحة`;
-  localStorage.setItem("muath-tasbeeh", String(tasbeehCount));
+  saveAppState("muath-tasbeeh", String(tasbeehCount));
 });
 document.getElementById("tasbeehReset").addEventListener("click", () => {
   tasbeehCount = 0;
   tasbeehCountEl.textContent = "0";
   document.getElementById("dailyTasbeeh").textContent = "0 تسبيحة";
-  localStorage.setItem("muath-tasbeeh", "0");
+  saveAppState("muath-tasbeeh", "0");
 });
 
 document.getElementById("calculateZakat").addEventListener("click", () => {
@@ -407,7 +417,7 @@ document.getElementById("todayTitle").textContent = `ورد اليوم · ${toda
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
 
@@ -494,7 +504,7 @@ document.querySelectorAll("[data-task]").forEach(button => button.addEventListen
   const doneTasks = JSON.parse(localStorage.getItem(taskStorageKey) || "[]");
   const task = button.dataset.task;
   const next = doneTasks.includes(task) ? doneTasks.filter(item => item !== task) : [...doneTasks, task];
-  localStorage.setItem(taskStorageKey, JSON.stringify(next));
+  saveAppState(taskStorageKey, JSON.stringify(next));
   updateDailyTasks();
 }));
 updateDailyTasks();
@@ -515,4 +525,16 @@ document.getElementById("installButton").addEventListener("click", async () => {
   await installPrompt.userChoice;
   installPrompt = null;
   document.getElementById("installButton").hidden = true;
+});
+
+window.addEventListener("muath:remote-restore", () => {
+  document.body.classList.toggle("dark", localStorage.getItem("quran-theme") === "dark");
+  const restoredSurah = Number(localStorage.getItem("quran-last-surah"));
+  const nextSurah = Number.isInteger(restoredSurah) && restoredSurah >= 1 && restoredSurah <= 114 ? restoredSurah : 1;
+  if (currentSurah !== nextSurah) loadSurah(nextSurah);
+  tasbeehCount = Number(localStorage.getItem("muath-tasbeeh") || 0);
+  tasbeehCountEl.textContent = String(tasbeehCount);
+  document.getElementById("dailyTasbeeh").textContent = `${tasbeehCount} تسبيحة`;
+  updateDailyTasks();
+  renderBookmarks();
 });
