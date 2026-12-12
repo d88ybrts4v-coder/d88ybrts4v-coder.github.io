@@ -115,7 +115,7 @@
         </button>
       </nav>
 
-      <div class="surah-panel">
+      <div class="surah-panel" id="surahPanel" hidden>
         <div class="panel-title">
           <span>السور</span>
           <span class="count" id="surahCount">114</span>
@@ -141,7 +141,7 @@
         </div>
       </header>
 
-      <section class="reader-view" id="readerView">
+      <section class="generic-view home-view" id="homeView">         <div class="home-welcome">           <span class="eyebrow">مُعاذ · رفيقك في رحلة الإسلام</span>           <h1>أهلاً بك في مُعاذ</h1>           <p>مساحة منظّمة للعبادة والتعلّم، ابدأ بما تحتاج إليه اليوم.</p>           <button class="home-primary" type="button" data-view-switch="daily">ابدأ وردك اليومي</button>         </div>         <div class="section-heading home-section-heading"><div><span class="eyebrow">أقسام مُعاذ</span><h2>ابدأ من المكان المناسب لك</h2><p class="section-subtitle">كل ما تحتاجه في واجهة واحدة، والمصحف متاح وقتما تريد.</p></div></div>         <div class="feature-grid home-grid">           <article class="feature-card"><span class="feature-icon">☀</span><h3>وردك اليومي</h3><p>تابع ورد القرآن والأذكار والتسبيح بخطوات سهلة.</p><button class="card-action" data-view-switch="daily">افتح وردك</button></article>           <article class="feature-card"><span class="feature-icon">ب</span><h3>الأذكار والسبحة</h3><p>أذكار موثقة وعداد بسيط يساعدك على المداومة.</p><button class="card-action" data-view-switch="adhkar">افتح الأذكار</button></article>           <article class="feature-card"><span class="feature-icon">◷</span><h3>الصلاة والقبلة</h3><p>اعرض مواقيت الصلاة واتجاه القبلة حسب موقعك.</p><button class="card-action" data-view-switch="prayer">مواقيت الصلاة</button></article>           <article class="feature-card"><span class="feature-icon">✦</span><h3>تعلّم التجويد</h3><p>دروس مختصرة ومسارات تساعدك على التدرّج.</p><button class="card-action" data-view-switch="learn">ابدأ التعلّم</button></article>           <article class="feature-card"><span class="feature-icon">⚖</span><h3>العلوم الشرعية</h3><p>محاور منظّمة مع التنبيه إلى المصادر والمراجعة.</p><button class="card-action" data-view-switch="fiqh">استكشف العلوم</button></article>           <article class="feature-card"><span class="feature-icon">۞</span><h3>المصحف</h3><p>افتح المصحف والتلاوة وأحكام التجويد عندما تختار ذلك.</p><button class="card-action" data-view-switch="reader">افتح المصحف</button></article>         </div>         <p class="home-note">مُعاذ رفيق مساعد، ولا يُغني عن سؤال أهل العلم أو التلقي على معلّم متقن.</p>       </section>        <section class="reader-view" id="readerView" hidden>
         <div class="surah-header">
           <div>
             <span class="eyebrow">السورة</span>
@@ -163,7 +163,7 @@
           </div>
         </article>
 
-        <div class="player">
+        <div class="player" id="audioPlayerBar" hidden>
           <button class="play-btn" id="playButton" aria-label="تشغيل التلاوة">▶</button>
           <div class="reciter">
             <strong id="reciterName">مشاري العفاسي</strong>
