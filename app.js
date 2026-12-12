@@ -513,7 +513,7 @@ document.getElementById("settingsThemeButton").addEventListener("click", () => {
   document.getElementById("themeButton").click();
 });
 
-let installPrompt = null; if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) document.getElementById("authInstallButton").hidden = true;
+let installPrompt = null;
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   installPrompt = event;
@@ -527,7 +527,7 @@ document.getElementById("installButton").addEventListener("click", async () => {
   document.getElementById("installButton").hidden = true;
 });
 
-document.getElementById("authInstallButton").addEventListener("click", () => { if (installPrompt) document.getElementById("installButton").click(); else { const hint = document.getElementById("authInstallHint"); hint.hidden = !hint.hidden; } }); window.addEventListener("appinstalled", () => { document.getElementById("authInstallButton").hidden = true; }); window.addEventListener("muath:remote-restore", () => {
+window.addEventListener("muath:remote-restore", () => {
   document.body.classList.toggle("dark", localStorage.getItem("quran-theme") === "dark");
   const restoredSurah = Number(localStorage.getItem("quran-last-surah"));
   const nextSurah = Number.isInteger(restoredSurah) && restoredSurah >= 1 && restoredSurah <= 114 ? restoredSurah : 1;
