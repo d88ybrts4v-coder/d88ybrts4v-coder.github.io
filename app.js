@@ -104,10 +104,10 @@ document.querySelectorAll("[data-view]").forEach(button => button.addEventListen
   button.classList.add("active");
   document.getElementById("sidebar").classList.remove("open");
   const view = button.dataset.view;
-  ["reader","learn","search","daily","prayer","adhkar","zakat","fiqh","bookmarks","settings"].forEach(name => {
+  ["home","reader","learn","search","daily","prayer","adhkar","zakat","fiqh","bookmarks","settings"].forEach(name => {
     document.getElementById(name + "View").hidden = name !== view;
   });
-  if (view === "bookmarks") renderBookmarks();
+  document.getElementById("surahPanel").hidden = view !== "reader";   document.getElementById("audioPlayerBar").hidden = view !== "reader";   if (view === "bookmarks") renderBookmarks();
 }));
 
 document.addEventListener("click", event => {
